@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function() {
+    emailjs.init("H1NcJbeQt6bz2ZO7k"); // استبدلها بالمفتاح بتاعك
+  })();   
+</script>
+
+  <title>Farm Cheese - متجر منتجات الألبان</title>
+  <style>
+    :root{
+      --green:#28a745;
+      --dark-green:#1f7a34;
+      --accent:#f86f4c;
+      --muted:#f6f7f8;
+      --card-shadow: 0 6px 20px rgba(16,24,40,0.08);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;direction:rtl;color:#222;background:#fff}
+    a{text-decoration:none;color:inherit}
+    header{
+      position:sticky;top:0;z-index:50;
+      background:#fff;border-bottom:1px solid #eee;backdrop-filter: blur(4px);
+      display:flex;align-items:center;justify-content:space-between;padding:12px 26px;
+    }
+    .brand {display:flex;align-items:center;gap:14px}
+    .brand img{height:56px;border-radius:50%;background:#fff;padding:6px;box-shadow:var(--card-shadow)}
+    .brand h1{font-size:20px;margin:0;color:var(--dark-green)}
+    .searchbar{flex:1;max-width:720px;margin:0 20px;display:flex;align-items:center;gap:8px}
+    .searchbar input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid #e6e6e6;background:#fafafa}
+    .top-actions{display:flex;gap:12px;align-items:center}
+    .icon-btn{background:transparent;border:1px solid #eee;padding:8px 10px;border-radius:10px;cursor:pointer}
+    .hero{
+      background:linear-gradient(90deg, rgba(40,167,69,0.12), rgba(6,150,75,0.06));
+      padding:48px 8%;
+      display:flex;gap:30px;align-items:center;justify-content:space-between;
+    }
+    .hero-left{max-width:58%}
+    .hero h2{font-size:40px;margin:0 0 12px;color:var(--dark-green)}
+    .hero p{color:#4b5563;margin:0 0 20px;line-height:1.6}
+    .cta{display:inline-block;background:var(--green);color:#fff;padding:12px 20px;border-radius:10px;font-weight:700}
+    .hero-right{max-width:34%}
+    .hero-right img{width:100%;border-radius:18px;box-shadow:var(--card-shadow);object-fit:cover}
+
+    /* categories */
+    .categories{display:flex;gap:12px;justify-content:center;padding:18px 6%;margin-top:-28px}
+    .cat{background:#fff;border-radius:12px;padding:14px 18px;min-width:120px;text-align:center;box-shadow:var(--card-shadow);cursor:pointer}
+    .cat h4{margin:8px 0 0;color:var(--dark-green);font-size:14px}
+
+    main{padding:26px 6% 80px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .section-head h3{margin:0;color:var(--dark-green)}
+    .grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:12px;
+    }
+    .card{
+      background:#fff;border-radius:12px;padding:14px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:10px;
+    }
+    .card img{width:150eight 200px;object-fit:cover;border-radius:10px;}
+    .card .title{font-weight:700;color:#333}
+    .card .price{color:var(--green);font-weight:800}
+    .card .meta{color:#6b7280;font-size:13px}
+    .card .actions{margin-top:auto;display:flex;gap:8px;align-items:center}
+    .btn{padding:10px 12px;border-radius:10px;border:none;background:var(--green);color:#fff;cursor:pointer}
+    .btn.secondary{background:#fff;border:1px solid #e6e6e6;color:#333}
+   
+  
+
+
+    /* Deal of the week carousel */
+    .carousel{position:relative;padding:18px 0}
+    .carousel-track{display:flex;gap:18px;overflow:hidden}
+    .carousel-item{min-width:220px;max-width:260px;flex:0 0 auto}
+    .carousel-controls{display:flex;gap:10px;align-items:center}
+
+    /* cart flyout */
+    #cart-fly{position:fixed;left:20px;top:80px;width:360px;max-width:92%;background:#fff;border-radius:12px;padding:14px;box-shadow:0 20px 40px rgba(0,0,0,0.12);display:none;z-index:200}
+    #cart-fly h4{margin:0 0 8px;color:var(--dark-green)}
+    .cart-item{display:flex;gap:10px;align-items:center;border-radius:10px;padding:10px 6px;background:#fafafa;margin-bottom:8px}
+    .cart-item img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+    .cart-item .info{flex:1}
+    .cart-item .info h5{margin:0;font-size:14px}
+    .cart-item .info p{margin:6px 0 0;color:#6b7280;font-size:13px}
+    .cart-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+    .checkout-form{margin-top:12px;display:none}
+    .checkout-form input, .checkout-form textarea{width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid #eee}
+
+    /* footer */
+    footer{background:#0f5132;color:#fff;padding:36px 6%;margin-top:40px;border-radius:18px 18px 0 0}
+    footer .cols{display:flex;gap:20px;flex-wrap:wrap}
+    footer .col{flex:1;min-width:220px}
+    footer a{color:#d1f7dc}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{flex-direction:column;align-items:flex-start;padding:28px 6%}
+      .hero-left{max-width:100%}
+      .hero-right{max-width:100%}
+      header{padding:10px 14px}
+      .searchbar{display:none}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="logo.svg.jpg" alt="Farm Cheese Logo" />
+      <div>
+        <h1>Farm Cheese</h1>
+      </div>
+    </div>
+
+    <div class="searchbar">
+      <input id="searchInput" placeholder="ابحث عن منتج، مثال: جبنة...">
+      <button class="icon-btn" id="openCartBtn">🛒 <span id="cartCount">0</span></button>
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="mobileCartBtn">🛒</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-label="hero">
+    <div class="hero-left">
+      <h2>Fresh & Creamy<br>Farm Cheese</h2>
+      <p>أجود أنواع الجبن المصنوعة من حليب طازج 100% — وصفات إيطالية، هولندية وسويسرية أصلية.</p>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="#products" class="cta">تسوّق الآن</a>
+        <a href="#about" class="btn secondary">من نحن</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <!-- استبدل بالصورة الرئيسية لديك -->
+      <img src="back.jpg" alt="hero">
+    </div>
+  </section>
+
+  <!-- categories -->
+  <div class="categories" aria-hidden="false">
+    <div class="cat" onclick="filterByCategory('all')">
+      <img src="https://via.placeholder.com/64/fff?text=🧀" alt="">
+      <h4>الكل</h4>
+    </div>
+    <div class="cat" onclick="filterByCategory('italian')">
+      <img src="https://via.placeholder.com/64/f8fff6?text=IT" alt="">
+      <h4>الجبن الإيطالي</h4>
+    </div>
+    <div class="cat" onclick="filterByCategory('dutch')">
+      <img src="https://via.placeholder.com/64/f6fff8?text=NL" alt="">
+      <h4>الجبن الهولندي</h4>
+    </div>
+    <div class="cat" onclick="filterByCategory('french')">
+      <img src="https://via.placeholder.com/64/fff6f6?text=FR" alt="">
+      <h4>الجبن الفرنسي</h4>
+    </div>
+    <div class="cat" onclick="filterByCategory('original')">
+      <img src="https://via.placeholder.com/64/fffaf6?text=OR" alt="">
+      <h4>منتجاتنا الأصلية</h4>
+    </div>
+  </div>
+
+  <main>
+    <!-- featured products -->
+    <section id="products">
+      <div class="section-head">
+        <h3>المنتجات المميزة</h3>
+        <div>
+          <label style="color:#6b7280;font-size:14px;margin-left:8px">عرض</label>
+          <select id="sortSelect" onchange="sortProducts(this.value)">
+            <option value="default">الافتراضي</option>
+            <option value="price-asc">الأقل سعرًا</option>
+            <option value="price-desc">الأعلى سعرًا</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productsGrid" class="grid">
+        <!-- المنتجات تُضاف هنا جافاسكربت -->
+      </div>
+    </section>
+
+    <!-- Deal of the week -->
+    <section style="margin-top:34px">
+      <div class="section-head">
+        <h3>عرض الأسبوع</h3>
+        <div class="carousel-controls">
+          <button class="icon-btn" id="prevDeal">◀</button>
+          <button class="icon-btn" id="nextDeal">▶</button>
+        </div>
+      </div>
+
+      <div class="carousel">
+        <div id="dealTrack" class="carousel-track">
+          <!-- عناصر الكاروسيل تُضاف هنا -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" style="margin-top:36px">
+      <div class="section-head"><h3>عن Farm Cheese</h3></div>
+      <div style="max-width:1000px;margin:0 auto;background:#fff;padding:20px;border-radius:12px;box-shadow:var(--card-shadow);text-align:right;line-height:1.8">
+        <p>تأسست <strong>Farm Cheese</strong> في 1991 بهدف إنتاج جبن عالي الجودة. نستخدم فقط الحليب الكامل الطازج بدون أي إضافات أو مواد حافظة أو حليب بودرة، ونطبق وصفات إيطالية، هولندية وسويسرية أصلية.</p>
+        <h4 style="color:var(--dark-green);margin-top:12px">أنواع الجبن لدينا</h4>
+        <p>الجبن الإيطالي | الجبن الهولندي | الجبن الفرنسي | أنواع أوروبية أخرى | Farm Cheese Originals</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="margin-top:36px;margin-bottom:20px">
+      <div class="section-head"><h3>تواصل معنا</h3></div>
+      <div style="max-width:900px;margin:0 auto;background:#fff;padding:20px;border-radius:12px;box-shadow:var(--card-shadow);text-align:right;line-height:1.8">
+        <p><strong>📧 البريد الإلكتروني:</strong> info@farm-cheese.com</p>
+        <p><strong>📞 الهاتف:</strong> +202 38200149</p>
+        <p><strong>📠 فاكس:</strong> (20-2) 3833 2143</p>
+        <p><strong>📍 العنوان:</strong> First Industrial Zone, Street 73/90 6 October City, Cairo, Egypt</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- cart flyout -->
+  <div id="cart-fly" aria-hidden="true">
+    <h4>عربة التسوق</h4>
+    <div id="fly-items"></div>
+    <div class="cart-footer">
+      <strong>الإجمالي: <span id="fly-total">0</span> ج.م</strong>
+      <div>
+        <button class="btn" id="fly-checkout">الدفع</button>
+        <button class="btn secondary" id="closeCart">إغلاق</button>
+      </div>
+    </div>
+
+    <div class="checkout-form" id="checkoutForm">
+      <h4 style="margin-top:12px">معلومات المشتري</h4>
+      <input id="custName" placeholder="الاسم الكامل">
+      <input id="custPhone" placeholder="رقم الهاتف" style="margin-top:8px">
+      <textarea id="custAddress" placeholder="العنوان" rows="3" style="margin-top:8px"></textarea>
+      <button class="btn" id="confirmOrder" style="margin-top:8px">تأكيد الطلب (تجريبي)</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="cols">
+      <div class="col">
+        <h4>Farm Cheese</h4>
+        <p>أجود أنواع الجبن من حليب طازج 100% — وصفات أصلية من أوروبا.</p>
+      </div>
+      <div class="col">
+        <h4>القسم</h4>
+        <p><a href="#products">منتجاتنا</a> · <a href="#about">عن الشركة</a> · <a href="#contact">تواصل معنا</a></p>
+      </div>
+      <div class="col">
+        <h4>تواصل</h4>
+        <p>info@farm-cheese.com<br>+202 38200149</p>
+      </div>
+    </div>
+    <p style="margin-top:18px;font-size:13px;opacity:0.9">© 2025 Farm Cheese | جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script>
+    /***********************
+     * بيانات المنتجات - غيّر قيمة image بالمسار عندك
+     * يمكنك إضافة/حذف منتجات هنا بسهولة
+     ************************/
+    const products = [
+      { id: 1, name: "جبنة موتزاريلا", price: 120, category: "italian", image: "Mozzarella-Premium.png" },
+      { id: 2, name: "ايمنتال", price: 180, category: "italian", image: "EMMENTAL-CHEESE-400x400.png" },
+      { id: 3, name: "جبنة إدام", price: 140, category: "dutch", image: "Edam-400x400.png" },
+      { id: 4, name: " شيدار ابيض", price: 140, category: "dutch", image: "Cheddar-Plain-400x400.png" },
+      
+  
+    ];
+
+    // ملاحظة: حط صور منتجاتك هنا، مثال: image: "images/parmesan.jpg"
+    // إن لم تكن الصورة متوفرة سيظهر Placeholder تلقائيًا.
+
+    // عناصر DOM
+    const productsGrid = document.getElementById('productsGrid');
+    const dealTrack = document.getElementById('dealTrack');
+    const cartCount = document.getElementById('cartCount');
+    const openCartBtn = document.getElementById('openCartBtn');
+    const mobileCartBtn = document.getElementById('mobileCartBtn');
+    const cartFly = document.getElementById('cart-fly');
+    const flyItems = document.getElementById('fly-items');
+    const flyTotal = document.getElementById('fly-total');
+    const closeCart = document.getElementById('closeCart');
+    const flyCheckoutBtn = document.getElementById('fly-checkout');
+    const checkoutForm = document.getElementById('checkoutForm');
+    const confirmOrder = document.getElementById('confirmOrder');
+    const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
+
+    let cart = [];
+
+    // وظائف عرض المنتجات
+    function getImageSrc(img){
+      return img && img.trim() ? img : 'https://via.placeholder.com/400x300?text=Product+Image';
+    }
+
+    function renderProducts(list){
+      productsGrid.innerHTML = '';
+      list.forEach(p=>{
+        const el = document.createElement('article');
+        el.className = 'card';
+        el.innerHTML = `
+          <img src="${getImageSrc(p.image)}" alt="${p.name}">
+          <div class="title">${p.name}</div>
+          <div class="meta">تصنيف: ${capitalize(p.category)}</div>
+          <div class="price">${p.price} ج.م</div>
+          <div class="actions">
+            <button class="btn" onclick="addToCart(${p.id})">أضف للسلة</button>
+            <button class="btn secondary" onclick="viewDetails(${p.id})">عرض</button>
+          </div>
+        `;
+        productsGrid.appendChild(el);
+      });
+    }
+
+    // Deal carousel simple items (نستخدم أول 4 منتجات كمثال)
+    function renderDeal(){
+      dealTrack.innerHTML = '';
+      const deals = products.slice(0,4);
+      deals.forEach(d=>{
+        const item = document.createElement('div');
+        item.className = 'carousel-item card';
+        item.innerHTML = `
+          <img src="${getImageSrc(d.image)}" alt="${d.name}">
+          <div style="font-weight:700">${d.name}</div>
+          <div style="color:var(--green);font-weight:800">${d.price} ج.م</div>
+          <button class="btn" onclick="addToCart(${d.id})">اشترِ الآن</button>
+        `;
+        dealTrack.appendChild(item);
+      });
+    }
+
+    // عمليات السلة
+    function addToCart(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+      cart.push(p);
+      updateCartUI();
+      toast(`تمت إضافة ${p.name} إلى السلة`);
+    }
+
+    function updateCartUI(){
+      cartCount.textContent = cart.length;
+      flyItems.innerHTML = '';
+      let total = 0;
+      if(cart.length===0){
+        flyItems.innerHTML = '<p style="color:#6b7280">السلة فارغة</p>';
+      } else {
+        cart.forEach((it, idx)=>{
+          total += it.price;
+          const div = document.createElement('div');
+          div.className = 'cart-item';
+          div.innerHTML = `
+            <img src="${getImageSrc(it.image)}" alt="${it.name}">
+            <div class="info">
+              <h5>${it.name}</h5>
+              <p>${it.price} ج.م</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <button class="icon-btn" onclick="removeFromCart(${idx})">حذف</button>
+            </div>
+          `;
+          flyItems.appendChild(div);
+        });
+      }
+      flyTotal.textContent = total;
+    }
+
+    function removeFromCart(index){
+      cart.splice(index,1);
+      updateCartUI();
+    }
+
+    function showCart(){
+      cartFly.style.display = 'block';
+      cartFly.setAttribute('aria-hidden','false');
+    }
+    function hideCart(){
+      cartFly.style.display = 'none';
+      cartFly.setAttribute('aria-hidden','true');
+    }
+
+    // checkout behavior (local simulation)
+    flyCheckoutBtn.addEventListener('click', ()=>{
+      if(cart.length===0){
+        alert('السلة فارغة!');
+        return;
+      }
+      checkoutForm.style.display = 'block';
+      flyCheckoutBtn.style.display = 'none';
+    });
+
+    confirmOrder.addEventListener('click', ()=>{
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      if(!name || !phone || !address){
+        alert('يرجى ملء البيانات كاملة');
+        return;
+      }
+      // عرض ملخص وممسح السلة (تجريبي)
+      const total = cart.reduce((s,i)=>s+i.price,0);
+      alert(`تم تأكيد الطلب (تجريبي)\nالاسم: ${name}\nالهاتف: ${phone}\nالإجمالي: ${total} ج.م\nسيتم التواصل قريباً.`);
+      cart = []; updateCartUI(); checkoutForm.style.display='none'; flyCheckoutBtn.style.display='inline-block'; hideCart();
+    });
+
+    // تفاصيل منتج (نافذة بسيطة)
+    function viewDetails(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+      alert(`${p.name}\nالسعر: ${p.price} ج.م\nتصنيف: ${capitalize(p.category)}\n\n(مقدار التفاصيل يمكنك تطويره لاحقًا)`);
+    }
+
+    // Utilities
+    function capitalize(s){ if(!s) return ''; return s.charAt(0).toUpperCase()+s.slice(1) }
+
+    // toast مختصر
+    function toast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.style.position='fixed'; t.style.right='18px'; t.style.bottom='24px';
+      t.style.background='rgba(0,0,0,0.78)'; t.style.color='#fff'; t.style.padding='10px 14px';
+      t.style.borderRadius='10px'; t.style.zIndex=9999; document.body.appendChild(t);
+      setTimeout(()=>{ t.style.transition='0.3s'; t.style.opacity='0'; setTimeout(()=>t.remove(),350); },1900);
+    }
+
+    // filter & search & sort
+    function filterByCategory(cat){
+      if(cat==='all') renderProducts(products);
+      else renderProducts(products.filter(p=>p.category===cat));
+    }
+
+    searchInput && searchInput.addEventListener('input', (e)=>{
+      const q = e.target.value.trim().toLowerCase();
+      if(!q) renderProducts(products);
+      else renderProducts(products.filter(p=>p.name.toLowerCase().includes(q)));
+    });
+
+    function sortProducts(mode){
+      let list = [...products];
+      if(mode==='price-asc') list.sort((a,b)=>a.price-b.price);
+      else if(mode==='price-desc') list.sort((a,b)=>b.price-a.price);
+      renderProducts(list);
+    }
+
+    // carousel controls
+    let dealPos = 0;
+    document.getElementById('nextDeal').addEventListener('click', ()=>{
+      const step = 240; dealPos = Math.min(dealPos+step, Math.max(0, dealTrack.scrollWidth - dealTrack.clientWidth));
+      dealTrack.scrollTo({left:dealPos,behavior:'smooth'});
+    });
+    document.getElementById('prevDeal').addEventListener('click', ()=>{
+      const step = 240; dealPos = Math.max(dealPos-step, 0);
+      dealTrack.scrollTo({left:dealPos,behavior:'smooth'});
+    });
+
+    // cart open/close
+    openCartBtn.addEventListener('click', ()=>{ updateCartUI(); showCart(); });
+    mobileCartBtn.addEventListener('click', ()=>{ updateCartUI(); showCart(); });
+    closeCart.addEventListener('click', hideCart);
+
+    // init
+    function init(){
+      renderProducts(products);
+      renderDeal();
+      updateCartUI();
+    }
+    init();
+
+    // expose functions to global scope for inline onclick in elements
+    window.addToCart = addToCart;
+    window.viewDetails = viewDetails;
+    window.filterByCategory = filterByCategory;
+    window.removeFromCart = removeFromCart;
+    window.sortProducts = sortProducts;
+    confirmOrder.addEventListener('click', () => {
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const address = document.getElementById('custAddress').value.trim();
+  if (!name || !phone || !address) {
+    alert('يرجى ملء البيانات كاملة');
+    return;
+  }
+
+  const total = cart.reduce((s, i) => s + i.price, 0);
+  const cartDetails = cart.map(i => `${i.name} - ${i.price} ج.م`).join('\n');
+
+  const params = {
+    name,
+    phone,
+    address,
+    total,
+    cart: cartDetails
+  };
+
+  // إرسال البريد عبر EmailJS
+  emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", params)
+    .then(() => {
+      alert(`✅ تم إرسال الطلب إلى إدارة المتجر!`);
+      cart = [];
+      updateCartUI();
+      checkoutForm.style.display = 'none';
+      flyCheckoutBtn.style.display = 'inline-block';
+      hideCart();
+    })
+    .catch((error) => {
+      console.error("EmailJS Error:", error);
+      alert("حدث خطأ أثناء إرسال الطلب. حاول مرة أخرى.");
+    });
+});
+
+  </script>
+</body>
+</html>
